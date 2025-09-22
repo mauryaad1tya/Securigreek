@@ -1,0 +1,57 @@
+<div class="issue-detail-drawer">
+  <div class="drawer-header">
+    <h2>Issue Details</h2>
+    <button mat-icon-button (click)="onClose()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <div class="drawer-content">
+    <div class="issue-header">
+      <h3>{{issue.title}}</h3>
+      <div class="issue-meta">
+        <span class="issue-id">ID: {{issue.id}}</span>
+      </div>
+    </div>
+
+    <div class="issue-status-priority">
+      <mat-chip class="status-chip {{getStatusClass(issue.status)}}">
+        {{issue.status | titlecase}}
+      </mat-chip>
+      <mat-chip class="priority-chip {{getPriorityClass(issue.priority)}}">
+        {{issue.priority | titlecase}}
+      </mat-chip>
+    </div>
+
+    <div class="issue-field" *ngIf="issue.description">
+      <label>Description:</label>
+      <p>{{issue.description}}</p>
+    </div>
+
+    <div class="issue-field">
+      <label>Assignee:</label>
+      <p>{{issue.assignee || 'Unassigned'}}</p>
+    </div>
+
+    <div class="issue-field">
+      <label>Created:</label>
+      <p>{{formatDate(issue.created_at)}}</p>
+    </div>
+
+    <div class="issue-field">
+      <label>Last Updated:</label>
+      <p>{{formatDate(issue.updated_at)}}</p>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="json-section">
+      <h4>Full Issue JSON</h4>
+      <div class="json-display">
+        {{getIssueJson()}}
+      </div>
+    </div>
+  </div>
+</div>

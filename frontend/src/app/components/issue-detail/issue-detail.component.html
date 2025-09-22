@@ -1,0 +1,71 @@
+<div class="issue-detail-container">
+  <div class="header-actions">
+    <button mat-stroked-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Issues
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading-container">
+    <p>Loading issue...</p>
+  </div>
+
+  <div *ngIf="error" class="error-container">
+    <mat-card>
+      <mat-card-content>
+        <p>{{error}}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div *ngIf="issue && !loading" class="issue-content">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>{{issue.title}}</mat-card-title>
+        <mat-card-subtitle>Issue #{{issue.id}}</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="issue-status-priority">
+          <mat-chip class="status-chip {{getStatusClass(issue.status)}}">
+            {{issue.status | titlecase}}
+          </mat-chip>
+          <mat-chip class="priority-chip {{getPriorityClass(issue.priority)}}">
+            {{issue.priority | titlecase}}
+          </mat-chip>
+        </div>
+
+        <div class="issue-field" *ngIf="issue.description">
+          <label>Description:</label>
+          <p>{{issue.description}}</p>
+        </div>
+
+        <div class="issue-field">
+          <label>Assignee:</label>
+          <p>{{issue.assignee || 'Unassigned'}}</p>
+        </div>
+
+        <div class="issue-dates">
+          <div class="issue-field">
+            <label>Created:</label>
+            <p>{{formatDate(issue.created_at)}}</p>
+          </div>
+
+          <div class="issue-field">
+            <label>Last Updated:</label>
+            <p>{{formatDate(issue.updated_at)}}</p>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="json-section">
+          <h3>Full Issue JSON</h3>
+          <div class="json-display">
+            {{getIssueJson()}}
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
